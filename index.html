@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jainism — A Path of Ahimsa</title>
+<meta name="description" content="An introduction to Jainism: its vows, its three jewels, its twenty-four Tirthankaras, and its symbols.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#F3EAD7;
+    --parchment-deep:#EADFC7;
+    --ink:#241F19;
+    --indigo:#1F3A5F;      /* sadhu / blue stripe */
+    --vermilion:#A63A2E;   /* siddha / red stripe */
+    --saffron:#C08A2E;     /* acharya / yellow stripe */
+    --leaf:#3F5E37;        /* upadhyaya / green stripe */
+    --white-stripe:#FBF6EA;/* arihanta / white stripe */
+    --line: rgba(36,31,25,0.14);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Work Sans', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--vermilion);
+    font-weight:600;
+  }
+
+  a{ color:var(--indigo); }
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* thin five-colour flag rule used as a section marker, in true flag order */
+  .flag-rule{
+    height:5px;
+    display:flex;
+    width:100%;
+  }
+  .flag-rule span{ flex:1; }
+  .flag-rule .r{ background:var(--vermilion); }
+  .flag-rule .y{ background:var(--saffron); }
+  .flag-rule .w{ background:var(--white-stripe); }
+  .flag-rule .g{ background:var(--leaf); }
+  .flag-rule .b{ background:var(--indigo); }
+
+  header.top{
+    position:sticky; top:0; z-index:20;
+    background:rgba(243,234,215,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:980px; margin:0 auto;
+  }
+  .brand{ font-family:'Cormorant Garamond', serif; font-size:1.3rem; font-weight:600; }
+  .nav ul{ list-style:none; display:flex; gap:26px; margin:0; padding:0; }
+  .nav a{ text-decoration:none; color:var(--ink); font-size:0.85rem; letter-spacing:0.03em; }
+  .nav a:hover{ color:var(--vermilion); }
+  .nav-toggle{ display:none; }
+
+  /* HERO */
+  .hero{
+    padding:76px 0 64px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:4rem;
+    line-height:1.02;
+    margin:0 0 14px;
+  }
+  .hero .sanskrit{
+    font-style:italic;
+    color:var(--indigo);
+    font-size:1.35rem;
+    margin:0 0 10px;
+  }
+  .hero .sub{
+    max-width:46ch;
+    color:#4a4238;
+    font-size:1.02rem;
+  }
+  .hero-emblem{ display:flex; justify-content:center; }
+  .hero-emblem svg{ width:100%; max-width:300px; height:auto; }
+
+  @media (prefers-reduced-motion:no-preference){
+    .wheel-spokes{ transform-origin:150px 178px; animation: spin 60s linear infinite; }
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .facts{
+    display:flex; flex-wrap:wrap; gap:0;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    margin:8px 0 0;
+  }
+  .facts .fact{
+    flex:1 1 200px;
+    padding:22px 6px;
+    border-right:1px solid var(--line);
+  }
+  .facts .fact:last-child{ border-right:none; }
+  .facts .num{ font-family:'Cormorant Garamond', serif; font-size:2.1rem; font-weight:600; color:var(--vermilion); display:block; }
+  .facts .lbl{ font-size:0.82rem; color:#5a5145; }
+
+  section{ padding:70px 0; }
+  section.tight{ padding:56px 0; }
+
+  .section-head{ max-width:60ch; margin-bottom:36px; }
+  .section-head h2{ font-size:2.3rem; margin:6px 0 12px; }
+  .section-head p{ color:#4a4238; }
+
+  /* THE FIVE VOWS — the signature device, mapped 1:1 to the real flag stripes */
+  .vows{
+    display:grid;
+    grid-template-columns:repeat(5, 1fr);
+    border:1px solid var(--line);
+  }
+  .vow{
+    padding:26px 18px 22px;
+    border-right:1px solid var(--line);
+    position:relative;
+    background:var(--parchment-deep);
+  }
+  .vow:last-child{ border-right:none; }
+  .vow .swatch{ width:34px; height:34px; border-radius:50%; margin-bottom:16px; border:1px solid rgba(0,0,0,0.15); }
+  .vow h3{ font-size:1.25rem; margin:0 0 4px; }
+  .vow .skt{ font-style:italic; color:#5a5145; font-size:0.85rem; display:block; margin-bottom:10px; }
+  .vow p{ font-size:0.88rem; color:#4a4238; margin:0 0 10px; }
+  .vow .who{ font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--indigo); }
+
+  .v-white .swatch{ background:var(--white-stripe); }
+  .v-red .swatch{ background:var(--vermilion); }
+  .v-yellow .swatch{ background:var(--saffron); }
+  .v-green .swatch{ background:var(--leaf); }
+  .v-blue .swatch{ background:var(--indigo); }
+
+  /* THREE JEWELS */
+  .jewels{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .jewel{
+    padding:30px 24px;
+    background:var(--white-stripe);
+    border:1px solid var(--line);
+  }
+  .jewel .idx{ font-family:'Cormorant Garamond', serif; font-size:1rem; color:var(--vermilion); }
+  .jewel h3{ font-size:1.4rem; margin:6px 0 10px; }
+  .jewel p{ font-size:0.92rem; color:#4a4238; }
+
+  /* TIRTHANKARAS TIMELINE */
+  .tline{ display:flex; align-items:stretch; gap:0; border-top:2px solid var(--saffron); position:relative; margin-top:44px; }
+  .tline::before{
+    content:""; position:absolute; top:-2px; left:0; right:0; height:2px;
+  }
+  .tstop{ flex:1; padding:22px 18px 0; position:relative; }
+  .tstop::before{
+    content:""; position:absolute; top:-7px; left:18px; width:12px; height:12px; border-radius:50%;
+    background:var(--saffron); border:2px solid var(--parchment);
+  }
+  .tstop h3{ font-size:1.3rem; margin:6px 0 6px; }
+  .tstop .role{ font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--vermilion); }
+  .tstop p{ font-size:0.9rem; color:#4a4238; }
+
+  /* PRACTICES */
+  .practices{ display:grid; grid-template-columns:repeat(2,1fr); gap:26px 40px; }
+  .practice h3{ font-size:1.25rem; margin:0 0 8px; display:flex; align-items:center; gap:10px; }
+  .practice h3::before{ content:""; width:8px; height:8px; background:var(--leaf); display:inline-block; border-radius:50%; }
+  .practice p{ font-size:0.92rem; color:#4a4238; margin:0; }
+
+  /* SYMBOLS */
+  .symbols{ display:grid; grid-template-columns:0.8fr 1.2fr; gap:44px; align-items:center; }
+  .symbols svg{ width:100%; max-width:260px; }
+  .sym-list{ list-style:none; margin:0; padding:0; }
+  .sym-list li{ display:flex; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .sym-list li:last-child{ border-bottom:none; }
+  .sym-mark{ font-family:'Cormorant Garamond', serif; font-size:1.6rem; color:var(--vermilion); width:38px; flex-shrink:0; }
+  .sym-list h4{ margin:0 0 4px; font-size:1.05rem; font-weight:600; }
+  .sym-list p{ margin:0; font-size:0.88rem; color:#4a4238; }
+
+  footer{
+    padding:50px 0 60px;
+    text-align:center;
+  }
+  footer .fmark{ width:46px; height:46px; margin:0 auto 16px; opacity:0.85; }
+  footer p{ font-size:0.82rem; color:#5a5145; max-width:56ch; margin:6px auto; }
+  footer a{ color:var(--indigo); }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .wheel-spokes{ animation:none; }
+  }
+
+  @media (max-width: 860px){
+    .hero{ grid-template-columns:1fr; padding-top:52px; }
+    .hero h1{ font-size:2.7rem; }
+    .hero-emblem{ order:-1; }
+    .vows{ grid-template-columns:repeat(2,1fr); }
+    .vow{ border-bottom:1px solid var(--line); }
+    .vow:nth-child(2n){ border-right:none; }
+    .jewels{ grid-template-columns:1fr; }
+    .tline{ flex-direction:column; border-top:none; border-left:2px solid var(--saffron); }
+    .tstop::before{ left:-7px; top:16px; }
+    .practices{ grid-template-columns:1fr; }
+    .symbols{ grid-template-columns:1fr; }
+    .facts .fact{ flex:1 1 45%; }
+    .nav ul{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="nav">
+    <div class="brand">Jainism</div>
+    <ul>
+      <li><a href="#vows">The Five Vows</a></li>
+      <li><a href="#jewels">Three Jewels</a></li>
+      <li><a href="#tirthankaras">Tirthankaras</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#symbols">Symbols</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">An Introduction</p>
+      <h1>Jainism</h1>
+      <p class="sanskrit">"Parasparopagraho Jīvānām"</p>
+      <p class="sub">All life is bound together by mutual support. It is one of the oldest living religions of India, built on a single uncompromising ethic: cause no harm, hold no view as final, own nothing you don't need.</p>
+    </div>
+    <div class="hero-emblem">
+      <!-- Ahimsa hand-wheel: the modern pan-Jain emblem, wheel bears 24 spokes for the 24 Tirthankaras -->
+      <svg viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ahimsa hand with dharma wheel">
+        <path d="M75 340 C 60 260, 55 200, 62 150 C 66 118, 82 92, 95 78 C 88 68, 86 54, 92 44 C 100 30, 118 28, 126 40 C 130 26, 146 18, 160 24 C 174 30, 178 46, 172 58 C 184 50, 200 54, 206 68 C 212 82, 204 96, 190 100 C 200 108, 202 124, 192 134 C 220 130, 240 150, 236 172 C 233 190, 214 200, 198 194 L 198 220 C 198 260, 190 300, 178 340 Z"
+          fill="var(--white-stripe)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+        <g class="wheel-spokes">
+          <circle cx="150" cy="178" r="46" fill="var(--parchment)" stroke="var(--vermilion)" stroke-width="3"/>
+          <g stroke="var(--vermilion)" stroke-width="2">
+            <!-- 24 spokes, one per Tirthankara -->
+            <g id="spokeGroup"></g>
+          </g>
+          <circle cx="150" cy="178" r="7" fill="var(--vermilion)"/>
+        </g>
+        <text x="150" y="183" display="none">ahimsa</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="flag-rule" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="w"></span><span class="g"></span><span class="b"></span></div>
+
+  <div class="facts reveal">
+    <div class="fact"><span class="num">24</span><span class="lbl">Tirthankaras, or "ford-makers," across the ages</span></div>
+    <div class="fact"><span class="num">2</span><span class="lbl">major traditions: Digambara and Śvētāmbara</span></div>
+    <div class="fact"><span class="num">~6th c. BCE</span><span class="lbl">lifetime of Mahavira, the last Tirthankara</span></div>
+    <div class="fact"><span class="num">3</span><span class="lbl">jewels said to lead to liberation</span></div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="tight reveal">
+    <div class="section-head">
+      <p class="eyebrow">Origins</p>
+      <h2>An ethic older than its founders</h2>
+      <p>Jainism grew out of the ancient shramana movement of northern India, the same wandering, ascetic culture that also produced Buddhism. Jains hold that their path has no single founder but has been revealed and re-revealed across immense cycles of time by twenty-four Tirthankaras — teachers who, having crossed the ocean of rebirth themselves, show others the ford across it. The last of these, Mahavira, taught in eastern India around the 6th century BCE, reorganizing a community and a discipline that were, by his own account, already ancient.</p>
+    </div>
+  </section>
+
+  <!-- FIVE VOWS -->
+  <section id="vows" class="reveal">
+    <div class="section-head">
+      <p class="eyebrow">Ethics</p>
+      <h2>Five vows, five colours</h2>
+      <p>The Jain flag carries five horizontal stripes. Each represents one of the five supreme beings of Jain cosmology (the Pañca-Parameṣṭhi) and, at the same time, one of the five core vows every Jain is asked to keep — lightly as a layperson, absolutely as a monk or nun.</p>
+    </div>
+    <div class="vows">
+      <div class="vow v-white">
+        <div class="swatch"></div>
+        <h3>Ahimsa</h3>
+        <span class="skt">Non-violence</span>
+        <p>Cause no harm, in thought, word, or deed, to any living being — the vow the entire tradition is best known for.</p>
+        <span class="who">White · Arihanta</span>
+      </div>
+      <div class="vow v-red">
+        <div class="swatch"></div>
+        <h3>Satya</h3>
+        <span class="skt">Truthfulness</span>
+        <p>Speak only what is true, and only when it will not itself cause harm.</p>
+        <span class="who">Red · Siddha</span>
+      </div>
+      <div class="vow v-yellow">
+        <div class="swatch"></div>
+        <h3>Asteya</h3>
+        <span class="skt">Non-stealing</span>
+        <p>Take nothing — object, credit, or attention — that has not been freely given.</p>
+        <span class="who">Yellow · Acharya</span>
+      </div>
+      <div class="vow v-green">
+        <div class="swatch"></div>
+        <h3>Brahmacharya</h3>
+        <span class="skt">Chastity / restraint</span>
+        <p>Restrain the senses and one's conduct in relationships; for ascetics, complete celibacy.</p>
+        <span class="who">Green · Upadhyaya</span>
+      </div>
+      <div class="vow v-blue">
+        <div class="swatch"></div>
+        <h3>Aparigraha</h3>
+        <span class="skt">Non-attachment</span>
+        <p>Limit possessions and let go of attachment itself — to things, to outcomes, to self.</p>
+        <span class="who">Blue · Sadhu</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE JEWELS -->
+  <section id="jewels" class="reveal">
+    <div class="section-head">
+      <p class="eyebrow">The Path</p>
+      <h2>The Three Jewels — Ratnatraya</h2>
+      <p>Where the five vows govern conduct, the Three Jewels describe the path to liberation (moksha) itself. Jain teaching holds that all three must be cultivated together; any one alone is incomplete.</p>
+    </div>
+    <div class="jewels">
+      <div class="jewel">
+        <span class="idx">I</span>
+        <h3>Samyak Darshana</h3>
+        <p>Right Faith, or right perception — seeing reality, and one's own soul, as it truly is, without the distortion of attachment or delusion.</p>
+      </div>
+      <div class="jewel">
+        <span class="idx">II</span>
+        <h3>Samyak Jnana</h3>
+        <p>Right Knowledge — understanding the nature of the soul, karma, and the universe accurately, not merely accepting doctrine.</p>
+      </div>
+      <div class="jewel">
+        <span class="idx">III</span>
+        <h3>Samyak Charitra</h3>
+        <p>Right Conduct — acting on that understanding, above all through ahimsa, so belief and knowledge become lived practice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRTHANKARAS -->
+  <section id="tirthankaras" class="reveal">
+    <div class="section-head">
+      <p class="eyebrow">Teachers</p>
+      <h2>Twenty-four ford-makers</h2>
+      <p>Tirthankara means "ford-maker": one who has found a crossing over the endless river of rebirth and lays it open for others. Jain cosmology names twenty-four across the current cosmic age — most known only through scripture and devotion, two anchored firmly in history.</p>
+    </div>
+    <div class="tline">
+      <div class="tstop">
+        <span class="role">1st Tirthankara</span>
+        <h3>Rishabhanatha</h3>
+        <p>Also called Adinatha, the first ford-maker, credited by tradition with teaching the earliest arts of civilization alongside the path to liberation.</p>
+      </div>
+      <div class="tstop">
+        <span class="role">23rd Tirthankara</span>
+        <h3>Parshvanatha</h3>
+        <p>A predecessor of Mahavira, plausibly historical, whose followers may already have observed four of the five vows before Mahavira added brahmacharya explicitly.</p>
+      </div>
+      <div class="tstop">
+        <span class="role">24th &amp; final Tirthankara</span>
+        <h3>Mahavira</h3>
+        <p>Born a prince, renounced his household around age thirty, and after years of severe asceticism reorganized the Jain community around the teachings followed today.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice" class="reveal">
+    <div class="section-head">
+      <p class="eyebrow">Daily Life</p>
+      <h2>Ahimsa, practiced</h2>
+      <p>The vows are not abstractions. They shape diet, dress, and daily habit for millions of Jains today, most in India, with communities across the diaspora.</p>
+    </div>
+    <div class="practices">
+      <div class="practice">
+        <h3>Strict vegetarianism</h3>
+        <p>Most Jains avoid meat, eggs, and often root vegetables too, since pulling up a root kills the whole plant and disturbs the organisms living in the soil around it.</p>
+      </div>
+      <div class="practice">
+        <h3>The monk's broom and cloth</h3>
+        <p>Renunciants traditionally carry a small broom, the rajoharana, to gently sweep the ground before sitting, and some cover their mouths, to avoid unknowingly harming insects and microscopic life.</p>
+      </div>
+      <div class="practice">
+        <h3>Two major traditions</h3>
+        <p>Digambara ("sky-clad") monks renounce clothing entirely as the fullest expression of non-possession; Śvētāmbara ("white-clad") monastics wear simple white robes. The two differ on some scripture and history, but share the same core ethics.</p>
+      </div>
+      <div class="practice">
+        <h3>Fasting and forgiveness</h3>
+        <p>The annual observance of Paryushana (Śvētāmbara) or Das Lakshana (Digambara) centers on fasting, reflection, and ends with Jains asking forgiveness of one another: "Micchami Dukkadam" — may all my wrongs be forgiven.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYMBOLS -->
+  <section id="symbols" class="reveal">
+    <div class="section-head">
+      <p class="eyebrow">Iconography</p>
+      <h2>Reading the Jain emblem</h2>
+      <p>Adopted in 1975 to mark the 2,500th anniversary of Mahavira's liberation, the standard Jain emblem gathers several older symbols into one image, read from bottom to top as the soul's journey.</p>
+    </div>
+    <div class="symbols">
+      <svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jain emblem: swastika, three dots, crescent, and dot">
+        <path d="M40 260 C 40 220, 44 190, 60 170 C 50 160, 48 146, 56 136 C 64 126, 78 128, 84 138 C 90 122, 108 116, 120 122 C 132 128, 136 144, 128 154 C 142 148, 156 156, 158 170 C 160 182, 150 192, 138 192 L 138 220 C 138 232, 132 244, 124 260 Z"
+          fill="none" stroke="var(--ink)" stroke-width="1.6" opacity="0.55"/>
+        <g stroke="var(--vermilion)" stroke-width="6" stroke-linecap="square" fill="none" transform="translate(89,148)">
+          <path d="M0 -22 V22 M-22 0 H22"/>
+          <path d="M0 -22 H14 M22 0 V14 M0 22 H-14 M-22 0 V-14"/>
+        </g>
+        <circle cx="79" cy="108" r="4" fill="var(--saffron)"/>
+        <circle cx="89" cy="100" r="4" fill="var(--saffron)"/>
+        <circle cx="99" cy="108" r="4" fill="var(--saffron)"/>
+        <path d="M74 86 Q89 68 104 86" fill="none" stroke="var(--indigo)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="89" cy="66" r="4" fill="var(--indigo)"/>
+      </svg>
+      <ul class="sym-list">
+        <li>
+          <span class="sym-mark">卐</span>
+          <div><h4>The swastika</h4><p>An auspicious symbol across Indian religions for millennia, wholly unrelated to its 20th-century political misappropriation in the West. Its four arms mark the four states a soul may take through rebirth: heavenly being, human, animal or plant, or hell-being.</p></div>
+        </li>
+        <li>
+          <span class="sym-mark">⋮</span>
+          <div><h4>Three dots</h4><p>Set above the swastika, representing the Three Jewels — Right Faith, Right Knowledge, Right Conduct.</p></div>
+        </li>
+        <li>
+          <span class="sym-mark">☾</span>
+          <div><h4>The crescent</h4><p>Represents Siddhashila, a realm at the very top of the Jain universe where liberated souls dwell in eternal stillness, beyond heaven, earth, or hell.</p></div>
+        </li>
+        <li>
+          <span class="sym-mark">॰</span>
+          <div><h4>The topmost dot</h4><p>A single liberated soul, resting at last in Siddhashila — the destination the entire path points toward.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<div class="flag-rule" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="w"></span><span class="g"></span><span class="b"></span></div>
+
+<footer>
+  <div class="wrap">
+    <p>This page is a brief, respectful introduction and not a substitute for Jain scripture or teachers. Corrections and additions are welcome — this is meant to grow.</p>
+    <p>Built as a first GitHub Pages site.</p>
+  </div>
+</footer>
+
+<script>
+  // Draw 24 wheel spokes programmatically — one per Tirthankara
+  (function(){
+    const ns = "http://www.w3.org/2000/svg";
+    const group = document.getElementById('spokeGroup');
+    if(group){
+      const cx = 150, cy = 178, rInner = 8, rOuter = 44;
+      for(let i=0;i<24;i++){
+        const angle = (Math.PI*2*i)/24;
+        const x1 = cx + rInner*Math.cos(angle);
+        const y1 = cy + rInner*Math.sin(angle);
+        const x2 = cx + rOuter*Math.cos(angle);
+        const y2 = cy + rOuter*Math.sin(angle);
+        const line = document.createElementNS(ns,'line');
+        line.setAttribute('x1',x1); line.setAttribute('y1',y1);
+        line.setAttribute('x2',x2); line.setAttribute('y2',y2);
+        group.appendChild(line);
+      }
+    }
+  })();
+
+  // Reveal-on-scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:0.12 });
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
